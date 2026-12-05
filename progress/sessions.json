@@ -141,6 +141,28 @@
         "Said both constant and O(n) for space; did not account for the sort's O(log n) stack until told",
         "Did not mention that sorting modifies the caller's array, or the nums[i] > 0 early exit"
       ]
+    },
+    {
+      "date": "2026-12-05",
+      "area": "dsa",
+      "score": 4.5,
+      "title": "Mock round: Merge Intervals (sorting, intervals, medium)",
+      "source": "DSA Interview Simulator",
+      "strengths": [
+        "Chose sort-by-start on your own once you saw the input is unsorted",
+        "Found the nested case [1,15],[2,6] yourself and used max of the ends",
+        "Fixed both bugs in your own rule while tracing [[1,3],[2,6],[6,8]]: > to >=, and push once instead of on every merge",
+        "Final code correct on all 510 tests; time complexity stated correctly as n log n + n"
+      ],
+      "gaps": [
+        "Edge cases again needed three prompts, and the first one offered was Example 2 itself: write two input -> output cases before any approach",
+        "First stated rule had two bugs (strict > and pushing on every merge) that a 30-second trace would have caught: trace your rule before saying it is done",
+        "Took 27 minutes, over the 25-minute bar; approach discussion ran long",
+        "Left dead code (unused res array) and the template comment in the submission",
+        "Did not notice that temp[1] = ... writes into the caller's interval arrays",
+        "Space: gave the output as the reason for O(n) extra instead of TimSort on an object array",
+        "Fixed the self-comparison with a value check instead of starting the loop at index 1, and did not explain why it was already safe"
+      ]
     }
   ]
 }
