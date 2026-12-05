@@ -132,6 +132,9 @@ Short revision notes for solved interview problems: pattern, core steps, key ins
 #### Two Pointers
 - [3Sum](./notes/dsa/04_3Sum.md) - Sort, fix one number, two pointers on the rest; skip duplicates without a set, O(n²)
 
+#### Intervals
+- [Merge Intervals](./notes/dsa/05_Merge_Intervals.md) - Sort by start, extend the current interval or close it, O(n log n)
+
 *More topics will be added as course transcripts are processed.*
 
 ## 🚀 How to Use
@@ -238,7 +241,7 @@ Or manually enable GitHub Pages:
   - Collections Framework (7 topics)
   - Threading and Concurrency (9 topics)
   - Modern Java Features (6 topics)
-- **DSA Notes:** 4 problems (Arrays & Hashing, Two Pointers)
+- **DSA Notes:** 5 problems (Arrays & Hashing, Two Pointers, Intervals)
 
 ## 🤝 Contributing
 
