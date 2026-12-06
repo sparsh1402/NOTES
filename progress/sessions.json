@@ -163,6 +163,26 @@
         "Space: gave the output as the reason for O(n) extra instead of TimSort on an object array",
         "Fixed the self-comparison with a value check instead of starting the loop at index 1, and did not explain why it was already safe"
       ]
+    },
+    {
+      "date": "2026-12-06",
+      "area": "dsa",
+      "score": 5.0,
+      "title": "Mock round: Insert Interval (intervals, medium)",
+      "source": "DSA Interview Simulator",
+      "strengths": [
+        "Priced the add-sort-merge baseline correctly, including O(n) extra for TimSort",
+        "Reached the O(n) three-phase pass (copy before, merge overlaps, copy after) with correct < and >= boundaries",
+        "Clean submission: no dead code or leftover comments, correct on all 513 tests including empty input",
+        "Gave the right one-line fix for mutation and O(1) extra space when asked"
+      ],
+      "gaps": [
+        "Skipped edge cases again (sixth round): wrote them only after a direct prompt naming the empty-array case",
+        "First overlap rule checked only one side (newStart < end), which would merge [4,5] into [10,12]",
+        "Did not answer the counterexample question directly; switched to a new design instead",
+        "Took 32 minutes, over the 25-minute bar; explanations were long and circled before settling",
+        "Modified the caller's newInterval, the same input-mutation issue as last round"
+      ]
     }
   ]
 }
