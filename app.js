@@ -113,7 +113,8 @@ const notesData = {
                 { id: 'dsa-04', title: '3Sum', file: 'notes/dsa/04_3Sum.md', date: '2026-11-04' }
             ],
             'intervals': [
-                { id: 'dsa-05', title: 'Merge Intervals', file: 'notes/dsa/05_Merge_Intervals.md', date: '2026-12-05' }
+                { id: 'dsa-05', title: 'Merge Intervals', file: 'notes/dsa/05_Merge_Intervals.md', date: '2026-12-05' },
+                { id: 'dsa-06', title: 'Insert Interval', file: 'notes/dsa/06_Insert_Interval.md', date: '2026-12-06' }
             ]
         }
     },
