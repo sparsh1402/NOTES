@@ -104,6 +104,9 @@ const notesData = {
         description: 'Data Structures & Algorithms',
         icon: '🧩',
         sections: {
+            'roadmap': [
+                { id: 'dsa-00', title: 'Arrays Plan', file: 'notes/dsa/00_Arrays_Plan.md', date: '2026-12-07' }
+            ],
             'arrays-and-hashing': [
                 { id: 'dsa-01', title: 'Two Sum', file: 'notes/dsa/01_Two_Sum.md', date: '2026-10-23' },
                 { id: 'dsa-02', title: 'Product of Array Except Self', file: 'notes/dsa/02_Product_of_Array_Except_Self.md', date: '2026-10-23' },
@@ -885,6 +888,8 @@ function renderNote(markdown, found) {
             const targetId = link.dataset.anchor || link.getAttribute('href').substring(1);
             if (!targetId) return;
             e.preventDefault();
+            const linked = findNote(targetId);
+            if (linked) { loadNote(linked.note); return; }   // link to another note
             scrollToSection(targetId);
             window.history.replaceState(null, '', `#${note.id}-${targetId}`);
         });

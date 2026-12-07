@@ -124,6 +124,8 @@ Visit the live website: **[https://sparsh1402.github.io/NOTES/](https://sparsh14
 
 Short revision notes for solved interview problems: pattern, core steps, key insight, complexity, traps.
 
+- [Arrays Plan](./notes/dsa/00_Arrays_Plan.md) - Every array problem in order, with status and score
+
 #### Arrays & Hashing
 - [Two Sum](./notes/dsa/01_Two_Sum.md) - Hash map complement lookup, O(n)
 - [Product of Array Except Self](./notes/dsa/02_Product_of_Array_Except_Self.md) - Prefix × suffix products without division, O(1) extra space
