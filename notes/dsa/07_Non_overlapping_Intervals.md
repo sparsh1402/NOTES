@@ -20,19 +20,21 @@
 
 ## Code
 
+Counts the intervals kept, then returns `n - kept`.
+
 ```java
 public int eraseOverlapIntervals(int[][] intervals) {
-    int[][] sorted = intervals.clone();                        // caller's order untouched
-    Arrays.sort(sorted, (a, b) -> Integer.compare(a[1], b[1])); // earliest end first
-    int removed = 0;
-    int lastKeptEnd = sorted[0][1];
-    for (int i = 1; i < sorted.length; i++) {
-        if (sorted[i][0] < lastKeptEnd) {
-            removed++;                                         // overlaps: drop it (it ends later)
-        } else {
-            lastKeptEnd = sorted[i][1];                        // touching or after: keep it
+    Arrays.sort(intervals, (a, b) -> Integer.compare(a[1], b[1]));  // sorts the caller's array in place
+    int[] last = intervals[0].clone();
+    int count = 1;                                                  // intervals kept
+    for (int i = 1; i < intervals.length; i++) {
+        if (intervals[i][0] >= last[1]) {                           // touching or after: keep it
+            last = intervals[i].clone();
+            count++;
         }
     }
-    return removed;
+    return intervals.length - count;
 }
 ```
+
+To leave the caller's order untouched, sort `intervals.clone()` instead. A plain `int lastEnd` can replace the `last` array, since it is never modified.
