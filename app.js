@@ -118,7 +118,8 @@ const notesData = {
             'intervals': [
                 { id: 'dsa-05', title: 'Merge Intervals', file: 'notes/dsa/05_Merge_Intervals.md', date: '2026-12-05' },
                 { id: 'dsa-06', title: 'Insert Interval', file: 'notes/dsa/06_Insert_Interval.md', date: '2026-12-06' },
-                { id: 'dsa-07', title: 'Non-overlapping Intervals', file: 'notes/dsa/07_Non_overlapping_Intervals.md', date: '2026-12-07' }
+                { id: 'dsa-07', title: 'Non-overlapping Intervals', file: 'notes/dsa/07_Non_overlapping_Intervals.md', date: '2026-12-07' },
+                { id: 'dsa-08', title: 'Minimum Arrows to Burst Balloons', file: 'notes/dsa/08_Minimum_Arrows_to_Burst_Balloons.md', date: '2026-12-07' }
             ]
         }
     },
