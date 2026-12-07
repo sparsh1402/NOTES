@@ -183,6 +183,26 @@
         "Took 32 minutes, over the 25-minute bar; explanations were long and circled before settling",
         "Modified the caller's newInterval, the same input-mutation issue as last round"
       ]
+    },
+    {
+      "date": "2026-12-07",
+      "area": "dsa",
+      "score": 6.0,
+      "title": "Mock round: Non-overlapping Intervals (greedy, intervals, medium)",
+      "source": "DSA Interview Simulator",
+      "strengths": [
+        "Found sort-by-end greedy with no hints and explained why sort-by-start fails using your own nested case",
+        "Stated full complexity unprompted, including O(n) extra for TimSort",
+        "Clean code on the first submission: copied before sorting (caller's array untouched), loop from index 1, correct strict < for touching; 509/509 tests",
+        "Edge cases written as input -> output, including nested [[1,6],[3,4],[5,6]] -> 1 and the single-interval case, after one prompt instead of three",
+        "Answered the touching-counts-as-overlap variant instantly (< to <=)"
+      ],
+      "gaps": [
+        "Still needed one prompt before giving edge cases: make them part of your first reply",
+        "Skipped the brute-force baseline and its cost when asked",
+        "Did not justify the greedy until asked; lead with the earliest-end exchange argument",
+        "28 minutes, over the 25-minute bar (late start)"
+      ]
     }
   ]
 }
