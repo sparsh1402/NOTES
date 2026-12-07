@@ -203,6 +203,26 @@
         "Did not justify the greedy until asked; lead with the earliest-end exchange argument",
         "28 minutes, over the 25-minute bar (late start)"
       ]
+    },
+    {
+      "date": "2026-12-07",
+      "area": "dsa",
+      "score": 5.5,
+      "title": "Mock round: Minimum Arrows to Burst Balloons (greedy, intervals, medium)",
+      "source": "DSA Interview Simulator",
+      "strengths": [
+        "Edge cases in the first reply with no prompt (first time in eight rounds), including nested and touching-counts",
+        "Spotted that touching counts here, the opposite of the last round, and used strict > accordingly",
+        "Sort-by-end greedy with no hints, plus the insight that it removes the need to track a running minimum",
+        "Explained comparator subtraction overflow once pointed at the full-int-range constraint; full complexity including TimSort"
+      ],
+      "gaps": [
+        "Shipped a comparator that never returns 0 (a < b ? -1 : 1): crashed TimSort on every n = 10^5 test with equal ends",
+        "First fix (<= first, then ==) still never returned 0 because of check order; needed two corrections to reach Integer.compare",
+        "Did not use Integer.compare even after naming it as the safe choice earlier in the round",
+        "Sorted the caller's points array in place again, after fixing that two rounds ago",
+        "Did not raise the full int range constraint on your own; about 35 minutes"
+      ]
     }
   ]
 }
