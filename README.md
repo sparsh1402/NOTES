@@ -139,6 +139,7 @@ Short revision notes for solved interview problems: pattern, core steps, key ins
 - [Insert Interval](./notes/dsa/06_Insert_Interval.md) - Already sorted: copy before, merge overlaps, copy after, O(n)
 - [Non-overlapping Intervals](./notes/dsa/07_Non_overlapping_Intervals.md) - Greedy: sort by end, keep what fits, count the rest, O(n log n)
 - [Minimum Arrows to Burst Balloons](./notes/dsa/08_Minimum_Arrows_to_Burst_Balloons.md) - Sort by end, shoot at the end, Integer.compare for full int range, O(n log n)
+- [Meeting Rooms II](./notes/dsa/09_Meeting_Rooms_II.md) - Sort starts and ends separately and sweep (or min-heap of ends), O(n log n)
 
 *More topics will be added as course transcripts are processed.*
 
@@ -246,7 +247,7 @@ Or manually enable GitHub Pages:
   - Collections Framework (7 topics)
   - Threading and Concurrency (9 topics)
   - Modern Java Features (6 topics)
-- **DSA Notes:** 8 problems (Arrays & Hashing, Two Pointers, Intervals)
+- **DSA Notes:** 9 problems (Arrays & Hashing, Two Pointers, Intervals)
 
 ## 🤝 Contributing
 
