@@ -223,6 +223,26 @@
         "Sorted the caller's points array in place again, after fixing that two rounds ago",
         "Did not raise the full int range constraint on your own; about 35 minutes"
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "area": "dsa",
+      "score": 6.5,
+      "title": "Mock round: Meeting Rooms II (intervals, counting overlaps, medium)",
+      "source": "DSA Interview Simulator",
+      "strengths": [
+        "Edge cases in the first reply with no prompt, second round running (touching shares a room, single meeting)",
+        "Gave the O(n^2) baseline and its cost, then the sorted-starts/sorted-ends sweep without hints",
+        "Fixed the free-then-start step in your own trace and got [[1,10],[2,3],[3,5],[4,6]] -> 3",
+        "Complexity stated unprompted; clean code that copies into int arrays, so no comparator bug and no input mutation; 510/510 tests in 25 minutes",
+        "Explained why stopping once all starts are placed is safe"
+      ],
+      "gaps": [
+        "Described the free-a-room step as only rooms-- at first; the start that triggers it also needs a room",
+        "Said Arrays.sort on int[] uses TimSort; primitives use a quicksort variant with O(log n) stack",
+        "Explanations still run long: aim for approach plus one-line complexity in under two minutes",
+        "Did not mention the min-heap alternative, a common follow-up"
+      ]
     }
   ]
 }
