@@ -1,6 +1,6 @@
 # Arrays Plan
 
-**Topic:** Arrays · **Level:** Medium, with two Hard finishers · **Updated:** 8 Dec 2026 (after #9)
+**Topic:** Arrays · **Level:** Medium, with two Hard finishers · **Updated:** 8 Dec 2026 (after #10)
 
 Problems are asked in this order. Each row is ticked off with its score (out of 10, against the SDE-2 bar) when the round is done, and links to its revision note.
 
@@ -19,8 +19,8 @@ Problems are asked in this order. Each row is ticked off with its score (out of 
 | 7 | [Non-overlapping Intervals](#dsa-07) | Intervals, greedy | ✅ Done | 6.0 |
 | 8 | [Minimum Number of Arrows to Burst Balloons](#dsa-08) | Intervals, greedy | ✅ Done | 5.5 |
 | 9 | [Meeting Rooms II](#dsa-09) | Intervals, counting overlaps | ✅ Done | 6.5 |
-| 10 | Longest Consecutive Sequence | Hashing | ⏭ Next | |
-| 11 | Top K Frequent Elements | Hashing, bucket / heap | To do | |
+| 10 | [Longest Consecutive Sequence](#dsa-10) | Hashing | ✅ Done | 7.0 |
+| 11 | Top K Frequent Elements | Hashing, bucket / heap | ⏭ Next | |
 | 12 | Subarray Sums Divisible by K | Prefix sums | To do | |
 | 13 | Continuous Subarray Sum | Prefix sums | To do | |
 | 14 | Container With Most Water | Two pointers | To do | |
@@ -43,7 +43,7 @@ Whichever comes first:
 - **The last 3 array rounds all score 6.5 or higher**, with edge cases in the first reply and no prompt. Then skip to the two Hard problems and move on.
 - **The list is finished.**
 
-Last three so far: 6.0, 5.5, 6.5.
+Last three so far: 5.5, 6.5, 7.0.
 
 ## After Arrays
 
