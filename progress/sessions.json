@@ -263,6 +263,25 @@
         "Did not mention duplicates or negative values as edge cases, though the constraints allow both",
         "O(n) argument went through examples; lead with the one-line reason: each number is walked at most once"
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "area": "dsa",
+      "score": 6.5,
+      "title": "Mock round: Top K Frequent Elements (hashing, bucket sort, medium)",
+      "source": "DSA Interview Simulator",
+      "strengths": [
+        "Raised a negatives edge case in the first reply unprompted ([-1,0,-1,-1,3,2], k=1 -> [-1])",
+        "Went straight to the O(n) bucket sort by frequency, sized n + 1, with no hints",
+        "Correct code on the first submission with both stop-at-k guards; 508/508 tests in 23 minutes",
+        "Explained why a min-heap (root = weakest of the top k) fits the streaming follow-up"
+      ],
+      "gaps": [
+        "Misread the constraint on k (tied it to frequencies instead of the number of unique values)",
+        "Second edge case only after a prompt",
+        "Skipped the O(n log n) sort and O(n log k) heap baselines before the optimal answer",
+        "Did not state the heap's cost (O(log k) per element) until it was supplied; left the template comment in"
+      ]
     }
   ]
 }
