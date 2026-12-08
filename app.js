@@ -265,7 +265,9 @@ function getBasePath() {
 }
 
 function fetchMarkdown(note) {
-    return fetch(getBasePath() + '/' + note.file).then(r => {
+    // 'no-cache' asks GitHub Pages whether the note changed (a cheap 304 if not),
+    // so updated notes show up at once instead of after the 10-minute browser cache.
+    return fetch(getBasePath() + '/' + note.file, { cache: 'no-cache' }).then(r => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.text();
     });
@@ -653,7 +655,7 @@ function showHome({ push = true } = {}) {
     }
 
     // mock rounds from the progress log
-    fetch(getBasePath() + '/progress/sessions.json').then(r => r.ok ? r.json() : null).then(data => {
+    fetch(getBasePath() + '/progress/sessions.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(data => {
         const sessions = (data && data.sessions) || [];
         const count = $('mockCount');
         if (count) count.textContent = String(sessions.length);
