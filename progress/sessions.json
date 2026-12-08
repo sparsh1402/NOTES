@@ -243,6 +243,26 @@
         "Explanations still run long: aim for approach plus one-line complexity in under two minutes",
         "Did not mention the min-heap alternative, a common follow-up"
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "area": "dsa",
+      "score": 7.0,
+      "title": "Mock round: Longest Consecutive Sequence (hashing, medium)",
+      "source": "DSA Interview Simulator",
+      "strengths": [
+        "Edge cases in the first reply with no prompt, third round running ([] -> 0, [0,4] -> 1), and noted the O(n) requirement up front",
+        "Gave the brute force, then reached the HashSet start-of-run approach with no hints, refining map to set on your own",
+        "Justified why the nested loop is still O(n)",
+        "Clean code on the first submission, iterating the set so duplicates do no extra work; 511/511 tests in 19 minutes",
+        "Knew that removing from a HashSet inside a for-each throws ConcurrentModificationException"
+      ],
+      "gaps": [
+        "Assumed HashSet iterates in sorted order; it does not (TreeSet does, at O(log n))",
+        "Left out space complexity until reminded",
+        "Did not mention duplicates or negative values as edge cases, though the constraints allow both",
+        "O(n) argument went through examples; lead with the one-line reason: each number is walked at most once"
+      ]
     }
   ]
 }
