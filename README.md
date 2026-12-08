@@ -131,6 +131,7 @@ Short revision notes for solved interview problems: pattern, core steps, key ins
 - [Product of Array Except Self](./notes/dsa/02_Product_of_Array_Except_Self.md) - Prefix × suffix products without division, O(1) extra space
 - [Subarray Sum Equals K](./notes/dsa/03_Subarray_Sum_Equals_K.md) - Prefix-sum counts in a hash map, works with negatives, O(n)
 - [Longest Consecutive Sequence](./notes/dsa/10_Longest_Consecutive_Sequence.md) - HashSet, start only where x-1 is missing, O(n)
+- [Top K Frequent Elements](./notes/dsa/11_Top_K_Frequent_Elements.md) - Count, then bucket by frequency (or size-k min-heap), O(n)
 
 #### Two Pointers
 - [3Sum](./notes/dsa/04_3Sum.md) - Sort, fix one number, two pointers on the rest; skip duplicates without a set, O(n²)
@@ -248,7 +249,7 @@ Or manually enable GitHub Pages:
   - Collections Framework (7 topics)
   - Threading and Concurrency (9 topics)
   - Modern Java Features (6 topics)
-- **DSA Notes:** 10 problems (Arrays & Hashing, Two Pointers, Intervals)
+- **DSA Notes:** 11 problems (Arrays & Hashing, Two Pointers, Intervals)
 
 ## 🤝 Contributing
 
