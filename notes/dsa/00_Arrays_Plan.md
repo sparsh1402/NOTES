@@ -1,6 +1,6 @@
 # Arrays Plan
 
-**Topic:** Arrays · **Level:** Medium, with two Hard finishers · **Updated:** 9 Dec 2026 (after #22)
+**Topic:** Arrays · **Level:** Medium, with two Hard finishers · **Updated:** 9 Dec 2026 (after #23) · **Main track complete**
 
 Problems are asked in this order. Each row is ticked off with its score (out of 10, against the SDE-2 bar) when the round is done, and links to its revision note.
 
@@ -32,7 +32,7 @@ Problems are asked in this order. Each row is ticked off with its score (out of 
 | 20 | Next Permutation | In-place | Revision | |
 | 21 | Rotate Image | Matrix | Revision | |
 | 22 | [Trapping Rain Water](#dsa-12) | Two pointers (Hard) | ✅ Done | 6.5 |
-| 23 | First Missing Positive | In-place (Hard) | ⏭ Next | |
+| 23 | [First Missing Positive](#dsa-13) | In-place (Hard) | ✅ Done | 7.0 |
 
 ---
 
@@ -53,5 +53,7 @@ Say **"Revision mode"** to practise these. Each revision session mixes:
 - **Re-attempts** of the weakest earlier rounds, lowest score first: Two Sum (4.5), Merge Intervals (4.5), Insert Interval (5.0), Subarray Sum Equals K (5.0).
 
 ## After Arrays
+
+**Next topic: Strings and sliding window.**
 
 Strings and sliding window → Binary Search (rotated arrays live here) → Linked Lists → Trees → Graphs.

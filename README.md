@@ -144,6 +144,9 @@ Short revision notes for solved interview problems: pattern, core steps, key ins
 - [Minimum Arrows to Burst Balloons](./notes/dsa/08_Minimum_Arrows_to_Burst_Balloons.md) - Sort by end, shoot at the end, Integer.compare for full int range, O(n log n)
 - [Meeting Rooms II](./notes/dsa/09_Meeting_Rooms_II.md) - Sort starts and ends separately and sweep (or min-heap of ends), O(n log n)
 
+#### In-place
+- [First Missing Positive](./notes/dsa/13_First_Missing_Positive.md) - Cyclic sort: value v to index v-1, then scan; O(n) time, O(1) space
+
 *More topics will be added as course transcripts are processed.*
 
 ## 🚀 How to Use
@@ -250,7 +253,7 @@ Or manually enable GitHub Pages:
   - Collections Framework (7 topics)
   - Threading and Concurrency (9 topics)
   - Modern Java Features (6 topics)
-- **DSA Notes:** 12 problems (Arrays & Hashing, Two Pointers, Intervals)
+- **DSA Notes:** 13 problems (Arrays & Hashing, Two Pointers, Intervals, In-place)
 
 ## 🤝 Contributing
 

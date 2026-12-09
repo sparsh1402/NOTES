@@ -124,6 +124,9 @@ const notesData = {
                 { id: 'dsa-07', title: 'Non-overlapping Intervals', file: 'notes/dsa/07_Non_overlapping_Intervals.md', date: '2026-12-07' },
                 { id: 'dsa-08', title: 'Minimum Arrows to Burst Balloons', file: 'notes/dsa/08_Minimum_Arrows_to_Burst_Balloons.md', date: '2026-12-07' },
                 { id: 'dsa-09', title: 'Meeting Rooms II', file: 'notes/dsa/09_Meeting_Rooms_II.md', date: '2026-12-08' }
+            ],
+            'in-place': [
+                { id: 'dsa-13', title: 'First Missing Positive', file: 'notes/dsa/13_First_Missing_Positive.md', date: '2026-12-09' }
             ]
         }
     },
