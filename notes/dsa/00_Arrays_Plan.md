@@ -1,6 +1,6 @@
 # Arrays Plan
 
-**Topic:** Arrays · **Level:** Medium, with two Hard finishers · **Updated:** 8 Dec 2026 (after #11)
+**Topic:** Arrays · **Level:** Medium, with two Hard finishers · **Updated:** 9 Dec 2026 (after #22)
 
 Problems are asked in this order. Each row is ticked off with its score (out of 10, against the SDE-2 bar) when the round is done, and links to its revision note.
 
@@ -31,8 +31,8 @@ Problems are asked in this order. Each row is ticked off with its score (out of 
 | 19 | Maximum Product Subarray | Kadane | Optional (exit bar met) | |
 | 20 | Next Permutation | In-place | Optional (exit bar met) | |
 | 21 | Rotate Image | Matrix | Optional (exit bar met) | |
-| 22 | Trapping Rain Water | Two pointers (Hard) | ⏭ Next | |
-| 23 | First Missing Positive | In-place (Hard) | To do | |
+| 22 | [Trapping Rain Water](#dsa-12) | Two pointers (Hard) | ✅ Done | 6.5 |
+| 23 | First Missing Positive | In-place (Hard) | ⏭ Next | |
 
 ---
 

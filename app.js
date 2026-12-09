@@ -115,7 +115,8 @@ const notesData = {
                 { id: 'dsa-11', title: 'Top K Frequent Elements', file: 'notes/dsa/11_Top_K_Frequent_Elements.md', date: '2026-12-08' }
             ],
             'two-pointers': [
-                { id: 'dsa-04', title: '3Sum', file: 'notes/dsa/04_3Sum.md', date: '2026-11-04' }
+                { id: 'dsa-04', title: '3Sum', file: 'notes/dsa/04_3Sum.md', date: '2026-11-04' },
+                { id: 'dsa-12', title: 'Trapping Rain Water', file: 'notes/dsa/12_Trapping_Rain_Water.md', date: '2026-12-09' }
             ],
             'intervals': [
                 { id: 'dsa-05', title: 'Merge Intervals', file: 'notes/dsa/05_Merge_Intervals.md', date: '2026-12-05' },
