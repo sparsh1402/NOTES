@@ -147,6 +147,9 @@ const notesData = {
         description: 'High Level Design',
         icon: '🏗️',
         sections: {
+            'roadmap': [
+                { id: 'hld-00', title: 'HLD Plan', file: 'notes/hld/00_HLD_Plan.md', date: '2026-12-09' }
+            ],
             'case-studies': [
                 { id: 'hld-01', title: 'Price-Drop Alerts for Watched Products', file: 'notes/hld/01_Price_Drop_Alerts.md', date: '2026-10-24' }
             ]
