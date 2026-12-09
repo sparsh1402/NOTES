@@ -301,6 +301,25 @@
         "Overflow arithmetic was off by 10x (2*10^10 instead of 2*10^9); multiply the constraint limits carefully and compare with 2.1*10^9",
         "Only one edge case unprompted; the empty array was listed though the constraints rule it out"
       ]
+    },
+    {
+      "date": "2026-12-09",
+      "area": "dsa",
+      "score": 7.0,
+      "title": "Mock round: First Missing Positive (in-place cyclic sort, hard)",
+      "source": "DSA Interview Simulator",
+      "strengths": [
+        "Correct edge cases in the first reply with no prompt, fourth round running ([-1,-2,-3] -> 1, [1] -> 2)",
+        "Gave the O(n^2) rescan and the O(n)-space HashSet baselines, said which requirement each breaks, then found the place-v-at-index-v-1 idea with no hints",
+        "Correct code on the first submission, reading the target index before overwriting; 514/514 tests in 22 minutes on a Hard problem",
+        "Explained why the retries keep it O(n) with a worked trace"
+      ],
+      "gaps": [
+        "First duplicate check compared with the left neighbour nums[i-1] (crashes at i = 0) instead of the target slot nums[nums[i]-1]",
+        "Said O(n) extra space twice for an O(1) solution, and left space out of the final complexity",
+        "Used i-- inside a for loop instead of a while around the swap; harder to read",
+        "Did not mention that the solution rearranges the caller's array (unavoidable here, but say it)"
+      ]
     }
   ]
 }
