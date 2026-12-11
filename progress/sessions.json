@@ -320,6 +320,27 @@
         "Used i-- inside a for loop instead of a while around the swap; harder to read",
         "Did not mention that the solution rearranges the caller's array (unavoidable here, but say it)"
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "area": "hld",
+      "score": 4.0,
+      "title": "Learn mode: interview framework, NFRs, core-path diagram, choosing the deep dive",
+      "source": "HLD Interview Agent",
+      "strengths": [
+        "Proposed scale yourself (1M orders/day) and did the estimate correctly: /1 lakh = 10/s average, 5x = 50/s peak",
+        "Found the most important NFR for food delivery unprompted: a paid order must reach the restaurant or be refunded",
+        "Put a number on location freshness (5 s) instead of an adjective",
+        "Remembered refunds when listing the core order path; correctly picked fan-out as the Price-drop deep dive"
+      ],
+      "gaps": [
+        "Said 'should be scalable' as an NFR: every NFR needs a number (QPS, p99, %, staleness)",
+        "Could not close requirements without teaching; practise the 3-sentence close: scale per second, 2-3 NFRs with numbers, move on",
+        "Missed the duplicate case (double tap = two orders/charges) until told: name an idempotency key in every order or payment flow",
+        "Called staleness 'latency': latency is how long a request takes, freshness is how old the shown data is",
+        "Core path drew auth as a step and left out the Order DB (save first) and the queue that makes 'never lost' true",
+        "Gave the wrong reason for the fan-out deep dive (stale data, inconsistency) instead of volume (5M sends, provider limits) and exactly-once delivery: same CAP confusion as the baseline"
+      ]
     }
   ]
 }

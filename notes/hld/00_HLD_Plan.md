@@ -40,7 +40,7 @@ Learn mode: concept, real example, diagram, then 3 interview questions.
 
 | Week | Topic | Status |
 |---|---|---|
-| 1 | Interview framework and timeboxing | ⬜ |
+| 1 | Interview framework, timeboxing and NFRs (11 Dec, learn mode: 4.0) | ✅ |
 | 1 | Back-of-envelope estimation (numbers to memorize, 10 drills) | ⬜ |
 | 1 | Data modeling from access patterns: SQL vs NoSQL, partition/sort keys, indexes, GSI, hot keys | ⬜ |
 | 2 | Replication, partitioning, consistent hashing | ⬜ |
