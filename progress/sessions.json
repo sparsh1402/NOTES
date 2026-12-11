@@ -341,6 +341,28 @@
         "Core path drew auth as a step and left out the Order DB (save first) and the queue that makes 'never lost' true",
         "Gave the wrong reason for the fan-out deep dive (stale data, inconsistency) instead of volume (5M sends, provider limits) and exactly-once delivery: same CAP confusion as the baseline"
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "area": "hld",
+      "score": 5.0,
+      "title": "Learn mode: Module 1 Orientation (delivery framework) practice on parking-lot booking",
+      "source": "HLD Interview Agent",
+      "strengths": [
+        "Clear 3 functional requirements: find spots, book a time window, pay",
+        "Named no-double-booking as the key NFR, in context",
+        "Picked double booking as the deep dive and named optimistic vs pessimistic locking",
+        "Remembered idempotency key and refunds for the payment step"
+      ],
+      "gaps": [
+        "NFRs had no numbers (search p99, staleness window)",
+        "Asked for 'no stale data' on availability: browse can be ~10 s stale, the booking write must be strict",
+        "Missed the Booking and Payment core entities: every FR's noun must appear",
+        "API used verbs in URLs and no methods or response types: use nouns + HTTP methods, user from the auth token",
+        "Attached payment to a spot instead of a booking",
+        "Said idempotency prevents data loss: it prevents duplicates; save-first + hold expiry + reconciliation prevent loss",
+        "Did not know which estimate changes the design (contention on one spot) vs which does not (total storage)"
+      ]
     }
   ]
 }
