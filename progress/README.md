@@ -36,7 +36,7 @@ Besides logging the session, add the full model answer to the HLD tab of the not
    API design, data model with keys derived from the access patterns, architecture diagram (```mermaid flowchart TB```), sequence diagram of the main flow,
    2–4 deep dives, bottlenecks and failure handling table, trade-offs and alternatives, **15+ follow-up questions with answers**, concepts glossary,
    "My mock vs a strong answer" table using the round's actual gaps, and a 45-minute game plan.
-2. Register it in `app.js` under `notesData.hld.sections['phase-2-case-studies']` as `{ id: 'hld-NN', title: '...', file: 'notes/hld/NN_....md' }`.
+2. Register it in `app.js` under `notesData.hld.sections['case-studies']` as `{ id: 'hld-NN', title: '...', file: 'notes/hld/NN_....md' }`.
 3. Bump the `app.js?v=` cache-buster in `index.html`.
 4. Mermaid diagrams render on the site. Avoid `#` inside sequence-diagram messages (Mermaid treats it as an entity code).
 5. Commit as `Add HLD notes: <problem>` together with or after the `Log progress:` commit, and push to `main`.

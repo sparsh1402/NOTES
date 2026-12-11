@@ -150,8 +150,13 @@ const notesData = {
             'roadmap': [
                 { id: 'hld-00', title: 'HLD Plan', file: 'notes/hld/00_HLD_Plan.md', date: '2026-12-11' }
             ],
-            'phase-1-foundations': [
-                { id: 'hld-f01', title: 'F01 · Interview Framework, Timeboxing and NFRs', file: 'notes/hld/F01_Interview_Framework_and_NFRs.md', date: '2026-12-11' },
+            'module-1-orientation': [
+                { id: 'hld-m01', title: 'M01 · Orientation: The Delivery Framework', file: 'notes/hld/M01_Orientation_Delivery_Framework.md', date: '2026-12-11' }
+            ],
+            'case-studies': [
+                { id: 'hld-01', title: 'Price-Drop Alerts for Watched Products', file: 'notes/hld/01_Price_Drop_Alerts.md', date: '2026-10-24' }
+            ],
+            'draft-notes': [
                 { id: 'hld-f02', title: 'F02 · Back-of-Envelope Estimation', file: 'notes/hld/F02_Back_of_Envelope_Estimation.md', date: '2026-12-11' },
                 { id: 'hld-f03', title: 'F03 · Data Modeling from Access Patterns', file: 'notes/hld/F03_Data_Modeling_from_Access_Patterns.md', date: '2026-12-11' },
                 { id: 'hld-f04', title: 'F04 · Replication, Partitioning and Consistent Hashing', file: 'notes/hld/F04_Replication_Partitioning_Consistent_Hashing.md', date: '2026-12-11' },
@@ -159,9 +164,6 @@ const notesData = {
                 { id: 'hld-f06', title: 'F06 · Caching', file: 'notes/hld/F06_Caching.md', date: '2026-12-11' },
                 { id: 'hld-f07', title: 'F07 · Queues, Kafka, Idempotency and Outbox', file: 'notes/hld/F07_Queues_Kafka_Idempotency_Outbox.md', date: '2026-12-11' },
                 { id: 'hld-f08', title: 'F08 · Load Balancing, API Gateway and Rate Limiting', file: 'notes/hld/F08_Load_Balancing_API_Gateway_Rate_Limiting.md', date: '2026-12-11' }
-            ],
-            'phase-2-case-studies': [
-                { id: 'hld-01', title: 'Price-Drop Alerts for Watched Products', file: 'notes/hld/01_Price_Drop_Alerts.md', date: '2026-10-24' }
             ]
         }
     },
