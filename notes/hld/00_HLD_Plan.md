@@ -1,6 +1,6 @@
 # HLD Plan (SDE-2)
 
-**Topic:** High Level Design · **Length:** 8 weeks, ~6 hrs/week · **Started:** 9 Dec 2026 · **Baseline:** 3/10
+**Topic:** High Level Design · **Length:** 8 weeks, ~6 hrs/week · **Started:** 9 Dec 2026 · **Updated:** 11 Dec 2026 · **Baseline:** 3/10
 
 Goal: score 6-7 (SDE-2 bar) consistently in 45-minute system design rounds. Each problem is ticked off with its score when the round is done, and links to its case-study note.
 
@@ -36,24 +36,26 @@ From the baseline round ([Price-Drop Alerts](#hld-01), 3/10):
 
 ## Phase 1: Foundations (Weeks 1-2)
 
-Learn mode: concept, real example, diagram, then 3 interview questions.
+Learn mode: concept, real example, diagram, then 3 interview questions. Each topic has a revision note in **Phase 1 Foundations**: read it before the session, revise from its Quick Revision table after.
 
-| Week | Topic | Status |
-|---|---|---|
-| 1 | Interview framework, timeboxing and NFRs (11 Dec, learn mode: 4.0) | ✅ |
-| 1 | Back-of-envelope estimation (numbers to memorize, 10 drills) | ⬜ |
-| 1 | Data modeling from access patterns: SQL vs NoSQL, partition/sort keys, indexes, GSI, hot keys | ⬜ |
-| 2 | Replication, partitioning, consistent hashing | ⬜ |
-| 2 | Consistency models, CAP / PACELC, quorums | ⬜ |
-| 2 | Caching: patterns, invalidation, stampede | ⬜ |
-| 2 | Queues and Kafka, delivery semantics, idempotency, outbox, retries, DLQ | ⬜ |
-| 2 | Rate limiting, load balancing, API gateway | ⬜ |
+| Week | Note | Status | Score |
+|---|---|---|---|
+| 1 | [F01 · Interview framework, timeboxing and NFRs](#hld-f01) | ✅ Done (11 Dec) | 4.0 |
+| 1 | [F02 · Back-of-envelope estimation](#hld-f02) | ⬜ Next | |
+| 1 | [F03 · Data modeling from access patterns](#hld-f03) | ⬜ | |
+| 2 | [F04 · Replication, partitioning, consistent hashing](#hld-f04) | ⬜ | |
+| 2 | [F05 · Consistency, CAP / PACELC, quorums](#hld-f05) | ⬜ | |
+| 2 | [F06 · Caching](#hld-f06) | ⬜ | |
+| 2 | [F07 · Queues, Kafka, idempotency, outbox, retries, DLQ](#hld-f07) | ⬜ | |
+| 2 | [F08 · Load balancing, API gateway, rate limiting](#hld-f08) | ⬜ | |
+
+**How to revise:** each note ends with interview questions (with answers) and practice drills. Before a mock, skim the Quick Revision tables of F01, F02 and F07.
 
 ---
 
 ## Phase 2: Problems (Weeks 3-7)
 
-Two per week: learn one, mock the other.
+Two per week: learn one, mock the other. The full model answer for each goes in **Phase 2 Case Studies** after the round.
 
 | # | Week | Problem | Mode | Trains | Status | Score |
 |---|---|---|---|---|---|---|
