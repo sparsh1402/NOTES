@@ -363,6 +363,25 @@
         "Said idempotency prevents data loss: it prevents duplicates; save-first + hold expiry + reconciliation prevent loss",
         "Did not know which estimate changes the design (contention on one spot) vs which does not (total storage)"
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "area": "hld",
+      "score": 6.0,
+      "title": "Quick quiz: Networking Essentials (L4 vs L7 for WebSockets, safe payment retries, SSE vs WebSockets)",
+      "source": "HLD Interview Agent",
+      "strengths": [
+        "Chose L4 + least connections for WebSockets and explained uneven connection lifetimes",
+        "Named idempotency key, DB unique constraint and exponential backoff with jitter and capped retries for payment retries",
+        "Mentioned a status-check fallback after retries are exhausted"
+      ],
+      "gaps": [
+        "Picked WebSockets for auction prices: default is SSE for price push + POST for bids (lopsided traffic, bids are rare)",
+        "Missed that the timeout is on the payment-gateway call: pass the idempotency key through to the gateway or query its status, plus reconciliation",
+        "Claimed L7 LBs buffer every WebSocket message; real reasons are double connections per user and no per-request routing after upgrade",
+        "Suggested IP hash for sticky reconnects: breaks with NAT and mobile IP changes; use a connection registry instead",
+        "Answers were long write-ups: practise 2-3 sentence spoken versions"
+      ]
     }
   ]
 }
