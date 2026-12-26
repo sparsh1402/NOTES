@@ -153,6 +153,9 @@ const notesData = {
             'module-1-orientation': [
                 { id: 'hld-m01', title: 'M01 · Orientation: The Delivery Framework', file: 'notes/hld/M01_Orientation_Delivery_Framework.md', date: '2026-12-11' }
             ],
+            'module-2-foundations': [
+                { id: 'hld-m02-1', title: 'M02.1 · Networking Essentials', file: 'notes/hld/M02_1_Networking_Essentials.md', date: '2026-12-26' }
+            ],
             'case-studies': [
                 { id: 'hld-01', title: 'Price-Drop Alerts for Watched Products', file: 'notes/hld/01_Price_Drop_Alerts.md', date: '2026-10-24' }
             ],
