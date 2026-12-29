@@ -382,6 +382,23 @@
         "Suggested IP hash for sticky reconnects: breaks with NAT and mobile IP changes; use a connection registry instead",
         "Answers were long write-ups: practise 2-3 sentence spoken versions"
       ]
+    },
+    {
+      "date": "2026-12-29",
+      "area": "hld",
+      "score": 7.0,
+      "title": "Quick quiz: API Design (nested vs query params, PATCH idempotency, JWT vs API keys)",
+      "source": "HLD Interview Agent",
+      "strengths": [
+        "Chose nested vs query parameter correctly and added the microservice-boundary argument",
+        "Explained why an addItem PATCH is not idempotent and gave two fixes (declarative PUT, idempotency key)",
+        "Picked JWT with short-lived access tokens and refresh tokens, and explained why API keys in a mobile binary fail"
+      ],
+      "gaps": [
+        "Said orders cannot exist without the restaurant: use the required-vs-optional filter test instead",
+        "Did not mention JWT revocation is hard before expiry (handled via short TTL and refresh-token revocation)",
+        "Written answers only: practise 20-second spoken versions"
+      ]
     }
   ]
 }
