@@ -59,44 +59,28 @@
 Everything in this note on one diagram. Revise from this; open the sections below only for what you can't explain.
 
 ```mermaid
-mindmap
-  root((Networking))
-    Layers
-      L3 IP routing
-      L4 TCP UDP QUIC
-      L7 HTTP DNS WebSockets
-    Transport
-      TCP by default reliable and ordered
-      UDP for live lossy data
-      Browsers need a UDP fallback
-    HTTP
-      Stateless
-      Methods and idempotency
-      4xx client and 5xx server
-      HTTPS but never trust the body
-    API styles
-      REST default
-      GraphQL for varied clients
-      gRPC between internal services
-    Push to clients
-      SSE server to client
-      WebSockets two way
-      WebRTC for calls only
-    Load balancing
-      Client side via registry or DNS
-      L7 for HTTP
-      L4 for WebSockets
-      Least connections for long connections
-      Health checks
-    Latency
-      Physics floor NY to London 56 ms
-      CDN for cacheable data
-      Regional partitioning
-    Failures
-      Timeouts
-      Retry with exponential backoff and jitter
-      Idempotency keys
-      Circuit breakers
+flowchart LR
+    R(("Networking"))
+    R --> C0["Layers"]
+    C0 --> D0["L3 IP: addressing, routing<br/>L4 TCP, UDP, QUIC<br/>L7 HTTP, DNS, WebSockets, WebRTC"]
+    R --> C1["Transport"]
+    C1 --> D1["TCP by default: reliable, ordered<br/>UDP: live, loss-tolerant data<br/>Browsers: no raw UDP, plan a fallback"]
+    R --> C2["HTTP"]
+    C2 --> D2["Stateless<br/>GET, PUT, DELETE idempotent; POST not<br/>4xx client fault, 5xx server fault<br/>HTTPS, but never trust the body"]
+    R --> C3["API styles"]
+    C3 --> D3["REST default<br/>GraphQL: clients need different data<br/>gRPC: fast internal service calls"]
+    R --> C4["Push to clients"]
+    C4 --> D4["SSE: server to client<br/>WebSockets: two-way, justify it<br/>WebRTC: audio/video calls only"]
+    R --> C5["Load balancing"]
+    C5 --> D5["Client-side: registry, DNS<br/>L7 for HTTP, L4 for WebSockets<br/>Round robin; least connections for long-lived<br/>Health checks remove dead servers"]
+    R --> C6["Latency"]
+    C6 --> D6["Physics: NY to London 56 ms minimum<br/>CDN for cacheable data<br/>Regional partitioning, data near users"]
+    R --> C7["Failures"]
+    C7 --> D7["Timeouts<br/>Retry: exponential backoff + jitter<br/>Idempotency keys<br/>Circuit breaker: closed, open, half-open"]
+    classDef cat fill:#3b3f8f,stroke:#7f77dd,color:#fff
+    classDef det fill:#1f2937,stroke:#4b5563,color:#e5e7eb,text-align:left
+    class C0,C1,C2,C3,C4,C5,C6,C7 cat
+    class D0,D1,D2,D3,D4,D5,D6,D7 det
 ```
 
 ---

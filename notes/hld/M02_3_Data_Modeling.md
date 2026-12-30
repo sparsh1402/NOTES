@@ -58,40 +58,26 @@
 Everything in this note on one diagram. Revise from this; open the sections below only for what you can't explain.
 
 ```mermaid
-mindmap
-  root((Data Modeling))
-    When in the interview
-      Core entities in requirements
-      Schema next to the DB box in HLD
-      A few minutes, key fields only
-    Pick the database
-      PostgreSQL by default
-      Document only for changing shapes
-      Key value as cache next to SQL
-      Wide column for huge writes and time series
-      Graph almost never
-    Three drivers
-      Data volume
-      Access patterns most important
-      Consistency needs
-    Build the schema
-      System IDs as primary keys
-      1 to N foreign key on the many side
-      N to M join table
-      Constraints NOT NULL UNIQUE CHECK
-    Indexes
-      One per important query
-      Tie each to an endpoint
-      Equality columns first then sort column
-    Normalize first
-      Each fact stored once
-      Copy only for snapshots analytics search
-      Or cache a denormalized view
-    Scale
-      Shard by main access pattern
-      Time shards get hot
-      Avoid cross shard queries
-      Hot keys use buckets cache counter shards
+flowchart LR
+    R(("Data<br/>Modeling"))
+    R --> C0["When"]
+    C0 --> D0["Core entities in requirements<br/>Schema next to the DB box in HLD<br/>A few minutes, key fields only"]
+    R --> C1["Pick the database"]
+    C1 --> D1["PostgreSQL by default<br/>Key-value as a cache next to SQL<br/>Wide-column: huge writes, time series<br/>Document: shapes change a lot<br/>Graph: almost never"]
+    R --> C2["Three drivers"]
+    C2 --> D2["Data volume<br/>Access patterns (most important)<br/>Consistency needs"]
+    R --> C3["Build the schema"]
+    C3 --> D3["System IDs as primary keys<br/>1:N = FK on the many side<br/>N:M = join table<br/>NOT NULL, UNIQUE, CHECK"]
+    R --> C4["Indexes"]
+    C4 --> D4["One per important query<br/>Tie each to an endpoint<br/>Equality columns first, then sort column"]
+    R --> C5["Normalize first"]
+    C5 --> D5["Each fact stored once<br/>Copy only for snapshots, analytics, search<br/>Or cache a denormalized view"]
+    R --> C6["Scale"]
+    C6 --> D6["Shard by the main access pattern<br/>Time-based shards get hot<br/>Avoid cross-shard queries<br/>Hot keys: buckets, cache, counter shards"]
+    classDef cat fill:#3b3f8f,stroke:#7f77dd,color:#fff
+    classDef det fill:#1f2937,stroke:#4b5563,color:#e5e7eb,text-align:left
+    class C0,C1,C2,C3,C4,C5,C6 cat
+    class D0,D1,D2,D3,D4,D5,D6 det
 ```
 
 The six steps you actually say in the interview, in order:

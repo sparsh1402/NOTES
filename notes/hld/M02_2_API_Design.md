@@ -59,46 +59,26 @@
 Everything in this note on one diagram. Revise from this; open the sections below only for what you can't explain.
 
 ```mermaid
-mindmap
-  root((API Design))
-    Protocol
-      REST default
-      GraphQL if clients differ
-      gRPC internal
-      SSE or WebSockets for push
-    Resources
-      Plural nouns not verbs
-      Nested when parent is required
-      Query param when filter is optional
-    Methods
-      GET PUT DELETE idempotent
-      POST not idempotent
-      PATCH depends
-    Input
-      Path which resource
-      Query how to return it
-      Body the data
-    Principles
-      Consistent naming
-      Stateless
-      Safe retries
-      Paginate and cap page size
-      Secure by default
-      Evolve without breaking clients
-      Actionable errors
-    Patterns
-      Offset or cursor pagination
-      Filter and sort params
-      Idempotency key header
-      Error envelope with code and message
-      Version in URL
-    Security
-      Authentication who
-      Authorization may they
-      JWT for users
-      API keys for servers
-      RBAC roles
-      Rate limit with 429
+flowchart LR
+    R(("API<br/>Design"))
+    R --> C0["Protocol"]
+    C0 --> D0["REST default<br/>GraphQL if clients need different data<br/>gRPC internal<br/>SSE or WebSockets for push"]
+    R --> C1["Resources"]
+    C1 --> D1["Plural nouns, never verbs<br/>Path when the parent is required<br/>Query param when the filter is optional"]
+    R --> C2["Methods"]
+    C2 --> D2["GET, PUT, DELETE idempotent<br/>POST not idempotent<br/>PATCH depends: set yes, append no"]
+    R --> C3["Input"]
+    C3 --> D3["Path: which resource<br/>Query: how to return it<br/>Body: the data itself"]
+    R --> C4["Principles"]
+    C4 --> D4["Consistent names · least surprise · stateless<br/>Safe retries · paginate with a max size<br/>Secure by default · don't break clients<br/>Actionable errors"]
+    R --> C5["Patterns"]
+    C5 --> D5["Offset or cursor pagination<br/>?status=...&sort=-createdAt<br/>Idempotency-Key header<br/>Error envelope: code + message<br/>Version in URL: /v1"]
+    R --> C6["Security"]
+    C6 --> D6["Authentication: who are you<br/>Authorization: may you touch this<br/>JWT for users, API keys for servers<br/>RBAC roles · rate limit with 429"]
+    classDef cat fill:#3b3f8f,stroke:#7f77dd,color:#fff
+    classDef det fill:#1f2937,stroke:#4b5563,color:#e5e7eb,text-align:left
+    class C0,C1,C2,C3,C4,C5,C6 cat
+    class D0,D1,D2,D3,D4,D5,D6 det
 ```
 
 ---

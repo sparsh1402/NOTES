@@ -56,40 +56,28 @@
 Everything in this note on one diagram. Revise from this; open the sections below only for what you can't explain.
 
 ```mermaid
-mindmap
-  root((Delivery Framework))
-    Requirements 5 min
-      Top 3 functional requirements
-      3 to 5 NFRs in context with numbers
-      Checklist CAP Environment Scale Latency Durability Security Fault tolerance Compliance
-    Core entities 2 min
-      Nouns from the FRs
-      First draft only
-    API 5 min
-      REST by default
-      One endpoint per FR
-      User from the auth token
-      Idempotency key on create and pay
-    Data flow optional
-      Only for pipelines and crawlers
-    High level design 10 to 15 min
-      Every FR works end to end
-      Walk each endpoint through the boxes
-      Note caches and queues then move on
-      Key fields next to the DB
-    Deep dives 10 min
-      Meet each NFR
-      Hardest first by load or correctness
-      Two options then choose
-      Failures dies slow duplicates
-    Estimation
-      Only when a number decides
-      Would 100x change the design
-    Rubric
-      Problem navigation
-      Solution design
-      Technical excellence
-      Communication
+flowchart LR
+    R(("Delivery<br/>Framework"))
+    R --> C0["Requirements · 5 min"]
+    C0 --> D0["Top 3 functional requirements<br/>3-5 NFRs: which part + a number<br/>Checklist: CAP, environment, scale, latency,<br/>durability, security, fault tolerance, compliance"]
+    R --> C1["Core entities · 2 min"]
+    C1 --> D1["Nouns from the FRs<br/>First draft only, fields later"]
+    R --> C2["API · 5 min"]
+    C2 --> D2["REST by default, one endpoint per FR<br/>User from the auth token<br/>Idempotency key on create and pay"]
+    R --> C3["Data flow · optional"]
+    C3 --> D3["Only for pipelines and crawlers"]
+    R --> C4["High-level design · 10-15 min"]
+    C4 --> D4["Every FR works end to end<br/>Walk each endpoint through the boxes<br/>Note caches and queues, then move on<br/>Key fields next to the DB"]
+    R --> C5["Deep dives · 10 min"]
+    C5 --> D5["Meet each NFR, hardest first<br/>Two options, compare, choose<br/>Failures: dies, slow, duplicates"]
+    R --> C6["Estimation"]
+    C6 --> D6["Only when a number decides<br/>Would 100x change the design?"]
+    R --> C7["Rubric"]
+    C7 --> D7["Problem navigation · Solution design<br/>Technical excellence · Communication"]
+    classDef cat fill:#3b3f8f,stroke:#7f77dd,color:#fff
+    classDef det fill:#1f2937,stroke:#4b5563,color:#e5e7eb,text-align:left
+    class C0,C1,C2,C3,C4,C5,C6,C7 cat
+    class D0,D1,D2,D3,D4,D5,D6,D7 det
 ```
 
 ---
