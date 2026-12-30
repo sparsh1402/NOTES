@@ -156,14 +156,14 @@ const notesData = {
             'module-2-foundations': [
                 { id: 'hld-m02-1', title: 'M02.1 · Networking Essentials', file: 'notes/hld/M02_1_Networking_Essentials.md', date: '2026-12-26' },
                 { id: 'hld-m02-2', title: 'M02.2 · API Design', file: 'notes/hld/M02_2_API_Design.md', date: '2026-12-29' },
-                { id: 'hld-m02-3', title: 'M02.3 · Data Modeling', file: 'notes/hld/M02_3_Data_Modeling.md', date: '2026-12-30' }
+                { id: 'hld-m02-3', title: 'M02.3 · Data Modeling', file: 'notes/hld/M02_3_Data_Modeling.md', date: '2026-12-30' },
+                { id: 'hld-m02-4', title: 'M02.4 · Database Indexing', file: 'notes/hld/M02_4_Database_Indexing.md', date: '2026-12-30' }
             ],
             'case-studies': [
                 { id: 'hld-01', title: 'Price-Drop Alerts for Watched Products', file: 'notes/hld/01_Price_Drop_Alerts.md', date: '2026-10-24' }
             ],
             'draft-notes': [
                 { id: 'hld-f02', title: 'F02 · Back-of-Envelope Estimation', file: 'notes/hld/F02_Back_of_Envelope_Estimation.md', date: '2026-12-11' },
-                { id: 'hld-f03', title: 'F03 · Data Modeling from Access Patterns', file: 'notes/hld/F03_Data_Modeling_from_Access_Patterns.md', date: '2026-12-11' },
                 { id: 'hld-f04', title: 'F04 · Replication, Partitioning and Consistent Hashing', file: 'notes/hld/F04_Replication_Partitioning_Consistent_Hashing.md', date: '2026-12-11' },
                 { id: 'hld-f05', title: 'F05 · Consistency, CAP, PACELC and Quorums', file: 'notes/hld/F05_Consistency_CAP_PACELC_Quorums.md', date: '2026-12-11' },
                 { id: 'hld-f06', title: 'F06 · Caching', file: 'notes/hld/F06_Caching.md', date: '2026-12-11' },

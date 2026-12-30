@@ -51,7 +51,7 @@ Estimation happens inside any step, only when a number decides something.
 | # | Week | Module | Lessons to cover | Practice / mocks | Note | Status | Score |
 |---|---|---|---|---|---|---|---|
 | 1 | 1 | Orientation | Introduction, Delivery Framework | Parking-lot booking (practice) | [M01](#hld-m01) | ✅ 11 Dec | 5.0 |
-| 2 | 1 | Foundations | Networking Essentials ✅, API Design ✅, Data Modeling ✅, Database Indexing | New practice problem | [M02.1](#hld-m02-1) · [M02.2](#hld-m02-2) · [M02.3](#hld-m02-3) | 🔄 3 of 4 lessons | |
+| 2 | 1 | Foundations | Networking Essentials ✅, API Design ✅, Data Modeling ✅, Database Indexing ✅ | New practice problem | [M02.1](#hld-m02-1) · [M02.2](#hld-m02-2) · [M02.3](#hld-m02-3) · [M02.4](#hld-m02-4) | 🔄 Lessons done, practice round next | |
 | 3 | 2 | Thinking in Scale | Caching, Sharding, Consistent Hashing, CAP Theorem, Numbers to Know | New practice problem | — | ⬜ | |
 | 4 | 3 | Scaling Reads | Read patterns, PostgreSQL, Redis | Mock: Bitly · Mock: News Aggregator | — | ⬜ | |
 | 5 | 3-4 | Scaling Writes | Write patterns, Kafka, Cassandra | Mock: Ad Click Aggregator | — | ⬜ | |
@@ -72,7 +72,6 @@ Already done before this plan: [Price-Drop Alerts](#hld-01) (baseline mock, 3.0)
 | Draft | Will be folded into |
 |---|---|
 | [F02 · Back-of-envelope estimation](#hld-f02) | Module 3 (Numbers to Know) |
-| [F03 · Data modeling from access patterns](#hld-f03) | Mostly folded into [M02.3](#hld-m02-3); index details go into Database Indexing |
 | [F04 · Replication, partitioning, consistent hashing](#hld-f04) | Module 3 (Sharding, Consistent Hashing) |
 | [F05 · Consistency, CAP / PACELC, quorums](#hld-f05) | Module 3 (CAP Theorem) |
 | [F06 · Caching](#hld-f06) | Module 3 (Caching) and Module 4 |
