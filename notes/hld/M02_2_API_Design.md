@@ -11,6 +11,7 @@
 ## Table of Contents
 
 - [Quick Revision](#quick-revision)
+- [One-Page Revision Map](#one-page-revision-map)
 - [1. How Much API Design Matters](#1-how-much-api-design-matters)
 - [2. Choosing the Protocol](#2-choosing-the-protocol)
 - [3. REST: Resource Modeling](#3-rest-resource-modeling)
@@ -50,6 +51,55 @@
 | **Auth** | JWT for users (stateless, carries user ID and role) · API keys for servers and third-party developers · user ID from the token, never the body |
 | **Authorization** | Check "can **this** user act on **this** resource?" (own order or admin). RBAC = roles → permissions |
 | **Rate limits** | Per user, per IP, per endpoint; at the gateway; 429 when exceeded. One sentence unless asked |
+
+---
+
+## One-Page Revision Map
+
+Everything in this note on one diagram. Revise from this; open the sections below only for what you can't explain.
+
+```mermaid
+mindmap
+  root((API Design))
+    Protocol
+      REST default
+      GraphQL if clients differ
+      gRPC internal
+      SSE or WebSockets for push
+    Resources
+      Plural nouns not verbs
+      Nested when parent is required
+      Query param when filter is optional
+    Methods
+      GET PUT DELETE idempotent
+      POST not idempotent
+      PATCH depends
+    Input
+      Path which resource
+      Query how to return it
+      Body the data
+    Principles
+      Consistent naming
+      Stateless
+      Safe retries
+      Paginate and cap page size
+      Secure by default
+      Evolve without breaking clients
+      Actionable errors
+    Patterns
+      Offset or cursor pagination
+      Filter and sort params
+      Idempotency key header
+      Error envelope with code and message
+      Version in URL
+    Security
+      Authentication who
+      Authorization may they
+      JWT for users
+      API keys for servers
+      RBAC roles
+      Rate limit with 429
+```
 
 ---
 

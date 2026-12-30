@@ -11,6 +11,7 @@
 ## Table of Contents
 
 - [Quick Revision](#quick-revision)
+- [One-Page Revision Map](#one-page-revision-map)
 - [1. What the Interviewer Is Checking](#1-what-the-interviewer-is-checking)
 - [2. The Framework at a Glance](#2-the-framework-at-a-glance)
 - [3. Step 1: Requirements](#3-step-1-requirements)
@@ -47,6 +48,49 @@
 | **Deep dives** | Fix the design for each **NFR**: caches, queues, locks, sharding go here, each with its reason |
 | **Estimation test** | "If this number were 100x bigger, would my design change?" Yes → do the math now. No → skip |
 | **Say early** | "I'll skip upfront estimates and do the math where it decides something." |
+
+---
+
+## One-Page Revision Map
+
+Everything in this note on one diagram. Revise from this; open the sections below only for what you can't explain.
+
+```mermaid
+mindmap
+  root((Delivery Framework))
+    Requirements 5 min
+      Top 3 functional requirements
+      3 to 5 NFRs in context with numbers
+      Checklist CAP Environment Scale Latency Durability Security Fault tolerance Compliance
+    Core entities 2 min
+      Nouns from the FRs
+      First draft only
+    API 5 min
+      REST by default
+      One endpoint per FR
+      User from the auth token
+      Idempotency key on create and pay
+    Data flow optional
+      Only for pipelines and crawlers
+    High level design 10 to 15 min
+      Every FR works end to end
+      Walk each endpoint through the boxes
+      Note caches and queues then move on
+      Key fields next to the DB
+    Deep dives 10 min
+      Meet each NFR
+      Hardest first by load or correctness
+      Two options then choose
+      Failures dies slow duplicates
+    Estimation
+      Only when a number decides
+      Would 100x change the design
+    Rubric
+      Problem navigation
+      Solution design
+      Technical excellence
+      Communication
+```
 
 ---
 

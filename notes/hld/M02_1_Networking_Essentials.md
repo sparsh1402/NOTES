@@ -11,6 +11,7 @@
 ## Table of Contents
 
 - [Quick Revision](#quick-revision)
+- [One-Page Revision Map](#one-page-revision-map)
 - [1. How Much Networking Interviews Need](#1-how-much-networking-interviews-need)
 - [2. The Three Layers That Matter](#2-the-three-layers-that-matter)
 - [3. What Happens in One Web Request](#3-what-happens-in-one-web-request)
@@ -50,6 +51,53 @@
 | **Latency physics** | Light in fibre ≈ 200,000 km/s → NY↔London round trip ≥ ~56 ms before any work |
 | **Regional fixes** | CDN for cacheable data · regional partitioning (Uber by city/region) |
 | **Failure toolkit** | Timeouts · **retry with exponential backoff + jitter** · **idempotency keys** · **circuit breakers** |
+
+---
+
+## One-Page Revision Map
+
+Everything in this note on one diagram. Revise from this; open the sections below only for what you can't explain.
+
+```mermaid
+mindmap
+  root((Networking))
+    Layers
+      L3 IP routing
+      L4 TCP UDP QUIC
+      L7 HTTP DNS WebSockets
+    Transport
+      TCP by default reliable and ordered
+      UDP for live lossy data
+      Browsers need a UDP fallback
+    HTTP
+      Stateless
+      Methods and idempotency
+      4xx client and 5xx server
+      HTTPS but never trust the body
+    API styles
+      REST default
+      GraphQL for varied clients
+      gRPC between internal services
+    Push to clients
+      SSE server to client
+      WebSockets two way
+      WebRTC for calls only
+    Load balancing
+      Client side via registry or DNS
+      L7 for HTTP
+      L4 for WebSockets
+      Least connections for long connections
+      Health checks
+    Latency
+      Physics floor NY to London 56 ms
+      CDN for cacheable data
+      Regional partitioning
+    Failures
+      Timeouts
+      Retry with exponential backoff and jitter
+      Idempotency keys
+      Circuit breakers
+```
 
 ---
 

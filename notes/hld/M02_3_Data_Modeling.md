@@ -11,6 +11,7 @@
 ## Table of Contents
 
 - [Quick Revision](#quick-revision)
+- [One-Page Revision Map](#one-page-revision-map)
 - [1. Where Data Modeling Shows Up in the Interview](#1-where-data-modeling-shows-up-in-the-interview)
 - [2. Choosing the Database Model](#2-choosing-the-database-model)
 - [3. Start From Three Requirements](#3-start-from-three-requirements)
@@ -52,6 +53,60 @@
 
 ---
 
+## One-Page Revision Map
+
+Everything in this note on one diagram. Revise from this; open the sections below only for what you can't explain.
+
+```mermaid
+mindmap
+  root((Data Modeling))
+    When in the interview
+      Core entities in requirements
+      Schema next to the DB box in HLD
+      A few minutes, key fields only
+    Pick the database
+      PostgreSQL by default
+      Document only for changing shapes
+      Key value as cache next to SQL
+      Wide column for huge writes and time series
+      Graph almost never
+    Three drivers
+      Data volume
+      Access patterns most important
+      Consistency needs
+    Build the schema
+      System IDs as primary keys
+      1 to N foreign key on the many side
+      N to M join table
+      Constraints NOT NULL UNIQUE CHECK
+    Indexes
+      One per important query
+      Tie each to an endpoint
+      Equality columns first then sort column
+    Normalize first
+      Each fact stored once
+      Copy only for snapshots analytics search
+      Or cache a denormalized view
+    Scale
+      Shard by main access pattern
+      Time shards get hot
+      Avoid cross shard queries
+      Hot keys use buckets cache counter shards
+```
+
+The six steps you actually say in the interview, in order:
+
+```mermaid
+flowchart LR
+    S1["1. Pick DB<br/>Postgres"] --> S2["2. Columns<br/>only relevant ones"]
+    S2 --> S3["3. PK and FK"]
+    S3 --> S4["4. Indexes<br/>per endpoint"]
+    S4 --> S5["5. Denormalize?<br/>or cache"]
+    S5 --> S6["6. Shard?<br/>by main pattern"]
+```
+
+---
+
 ## 1. Where Data Modeling Shows Up in the Interview
 
 1. **Requirements step:** you list **core entities**. They usually become tables or collections one-to-one.
@@ -66,6 +121,16 @@ Dedicated data-modeling interviews (common for data engineers) go much deeper. A
 ## 2. Choosing the Database Model
 
 **Resist exotic choices.** Relational is the default. Unless you have deep experience and strong opinions about another database, pick **PostgreSQL**. Knowing when the others fit still shows you understand trade-offs.
+
+```mermaid
+flowchart TB
+    A{"Need transactions,<br/>relations or flexible queries?"} -- "Yes, or not sure" --> PG["PostgreSQL<br/>default"]
+    A -- "No" --> B{"What does the data look like?"}
+    B -- "Lookups by one key,<br/>hot data, sessions" --> KV["Key-value: Redis<br/>usually in front of Postgres"]
+    B -- "Huge append-only writes,<br/>time series, logs" --> WC["Wide-column: Cassandra"]
+    B -- "Shapes change a lot,<br/>deep nesting" --> DOC["Document: MongoDB"]
+    B -- "Deep relationship<br/>traversal" --> G["Still Postgres<br/>graph DB almost never"]
+```
 
 | Model | Shape of data | Pick over SQL when | Modeling effect | Examples |
 |---|---|---|---|---|
@@ -140,6 +205,39 @@ comments:  id (PK), post_id (FK → posts.id), user_id (FK → users.id), conten
 likes:     user_id (FK), post_id (FK), created_at      PK (user_id, post_id)
 ```
 
+The same schema as a diagram. The crow's feet show "many"; `likes` is the join table for the many-to-many between users and posts:
+
+```mermaid
+erDiagram
+    USERS ||--o{ POSTS : writes
+    USERS ||--o{ COMMENTS : writes
+    POSTS ||--o{ COMMENTS : has
+    USERS ||--o{ LIKES : gives
+    POSTS ||--o{ LIKES : receives
+    USERS {
+        bigint id PK
+        string username
+        string email UK
+    }
+    POSTS {
+        bigint id PK
+        bigint user_id FK
+        text content
+        timestamp created_at
+    }
+    COMMENTS {
+        bigint id PK
+        bigint post_id FK
+        bigint user_id FK
+        text content
+    }
+    LIKES {
+        bigint user_id PK
+        bigint post_id PK
+        timestamp created_at
+    }
+```
+
 **Foreign keys** keep **referential integrity**: no post pointing at a user who doesn't exist, no comment on a deleted post. The cost: every insert and update is checked. At very large scale some companies drop them and enforce integrity in application code. Mentioning that trade-off is a good signal.
 
 **Name things in the domain** (users, tweets, follows), not "entity A".
@@ -182,6 +280,23 @@ Interview line: *"`GET /users/{id}/posts` needs an index on `(user_id, created_a
 
 **Denormalized:** copies data where it's read. Each post row also stores `username` and `email`.
 
+```mermaid
+flowchart LR
+    subgraph N["Normalized: rename touches 1 row"]
+        U1["users<br/>id 1, john_doe"]
+        P1["posts<br/>user_id 1"] --> U1
+        P2["posts<br/>user_id 1"] --> U1
+        P3["posts<br/>user_id 1"] --> U1
+    end
+    subgraph D["Denormalized: rename touches every post"]
+        Q1["post 1<br/>username john_doe"]
+        Q2["post 2<br/>username john_doe"]
+        Q3["post 3<br/>username john_doe"]
+    end
+```
+
+Normalized reads need a join, but a username change is one update. Denormalized reads are one row, but a rename must rewrite every post, and missing one leaves data that disagrees.
+
 | | Normalized | Denormalized |
 |---|---|---|
 | Reads | May need joins | Faster, no joins |
@@ -222,6 +337,24 @@ This is the wide-column model from the lesson: a new post is a row keyed by `(us
 ## 10. Sharding and Hot Partitions
 
 **Sharding** splits data across machines when one database is too small or too slow.
+
+```mermaid
+flowchart TB
+    subgraph GOOD["Shard by user_id: writes spread evenly"]
+        W1["New posts"] --> H["hash of user_id"]
+        H --> SA["Shard A<br/>users 1, 4, 7"]
+        H --> SB["Shard B<br/>users 2, 5, 8"]
+        H --> SC["Shard C<br/>users 3, 6, 9"]
+    end
+    subgraph BAD["Shard by month: one hot shard"]
+        W2["New posts"] --> T["created_at"]
+        T --> M1["Shard Oct<br/>idle"]
+        T --> M2["Shard Nov<br/>idle"]
+        T --> M3["Shard Dec<br/>ALL writes"]
+    end
+```
+
+"My posts" on the left hits one shard. On the right, every new write lands on the newest shard while the others sit idle.
 
 | Rule | Why | Example |
 |---|---|---|
@@ -266,6 +399,36 @@ orders       id (PK), customer_id (FK), restaurant_id (FK), status, total_amount
              idempotency_key (UNIQUE), created_at
 order_items  order_id (FK), menu_item_id (FK), qty, price_at_order     PK (order_id, menu_item_id)
 payments     id (PK), order_id (FK), status, gateway_ref, idempotency_key (UNIQUE)
+```
+
+```mermaid
+erDiagram
+    CUSTOMERS ||--o{ ORDERS : places
+    RESTAURANTS ||--o{ ORDERS : receives
+    RESTAURANTS ||--o{ MENU_ITEMS : offers
+    ORDERS ||--|{ ORDER_ITEMS : contains
+    MENU_ITEMS ||--o{ ORDER_ITEMS : "appears in"
+    ORDERS ||--o{ PAYMENTS : "paid by"
+    ORDERS {
+        uuid id PK
+        uuid customer_id FK
+        uuid restaurant_id FK
+        string status
+        string idempotency_key UK
+        timestamp created_at
+    }
+    ORDER_ITEMS {
+        uuid order_id PK
+        uuid menu_item_id PK
+        int qty
+        int price_at_order
+    }
+    PAYMENTS {
+        uuid id PK
+        uuid order_id FK
+        string status
+        string idempotency_key UK
+    }
 ```
 
 | Endpoint | Index |
