@@ -399,6 +399,23 @@
         "Did not mention JWT revocation is hard before expiry (handled via short TTL and refresh-token revocation)",
         "Written answers only: practise 20-second spoken versions"
       ]
+    },
+    {
+      "date": "2027-01-02",
+      "area": "hld",
+      "score": 6.5,
+      "title": "Quick quiz: Caching (delete vs update on write, cache stampede, Redis outage)",
+      "source": "HLD Interview Agent",
+      "strengths": [
+        "Explained the concurrent-write race that leaves stale data when updating the cache, and why deleting fixes it",
+        "Named cache stampede / thundering herd correctly",
+        "Listed local in-memory fallback, circuit breakers and rate limiting to protect the DB when Redis is down",
+        "Answered out loud in short spoken form"
+      ],
+      "gaps": [
+        "Gave distributed locking as the stampede fix: name the idea (request coalescing / single flight) first, lock as the implementation, plus early refresh of hot keys",
+        "Did not mention Redis replicas with automatic failover to prevent a full cache outage"
+      ]
     }
   ]
 }
