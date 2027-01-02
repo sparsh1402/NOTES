@@ -323,7 +323,7 @@ Say early: *"I'll skip detailed estimates up front and do the math during the de
 | Storage of 10M profiles (~10 GB) | ❌ any DB |
 | Total bookings stored per year (~5 GB) | ❌ any DB |
 
-Numbers to know are in [F02 · Back-of-Envelope Estimation](#hld-f02).
+Numbers to know are in [M03.5 · Numbers to Know](#hld-m03-5).
 
 ---
 
