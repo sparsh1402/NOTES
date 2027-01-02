@@ -467,6 +467,23 @@
         "Did not separate the browse path (can be stale) from the booking write (strict re-check with a conditional update)",
         "Could not implement read-your-own-writes: route the user's own reads to the leader for a short window after a write, or read only from a replica caught up to the write's version"
       ]
+    },
+    {
+      "date": "2027-01-02",
+      "area": "hld",
+      "score": 5.5,
+      "title": "Quick quiz: Numbers to Know (shard 2.5 TB?, 1M orders/day and Kafka, 100 ms latency budget)",
+      "source": "HLD Interview Agent",
+      "strengths": [
+        "Correctly declined to shard 2.5 TB because one database handles tens of TB",
+        "Saw that Kafka is not needed for throughput and named the right reason to use it (decoupling events like notifications and payments)",
+        "Added up Redis, DB and network-hop latencies into a correct rough total"
+      ],
+      "gaps": [
+        "Did not convert 1M orders/day to ~10/s average and ~50/s peak: always state the per-second number",
+        "Computed ~15-30 ms but concluded a 100 ms budget was unrealistic: compare the total with the target and say what would actually break it (cross-region calls, unindexed queries, long sequential chains)",
+        "Shard answer did not mention checking write load or when to revisit (tens of TB or ~10k writes/s)"
+      ]
     }
   ]
 }
