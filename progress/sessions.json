@@ -450,6 +450,23 @@
         "Virtual nodes: did not explain the mechanism (each server hashed to many points) or the other benefits (even start, new node takes from all, weighting)",
         "Key salting: did not mention that writes/invalidation must touch every salted copy; missed read replicas as an option"
       ]
+    },
+    {
+      "date": "2027-01-02",
+      "area": "hld",
+      "score": 5.0,
+      "title": "Quick quiz: CAP Theorem (why C or A, per-feature choice, read-your-own-writes)",
+      "source": "HLD Interview Agent",
+      "strengths": [
+        "Knew partition tolerance cannot be dropped",
+        "Chose availability for movie descriptions and consistency for seat booking, with the double-booking reason",
+        "Defined read-your-own-writes correctly"
+      ],
+      "gaps": [
+        "Gave the wrong reason for mandatory P ('network is needed'): partitions are unavoidable, so the only choice is C or A during a partition; both hold when there is no partition",
+        "Did not separate the browse path (can be stale) from the booking write (strict re-check with a conditional update)",
+        "Could not implement read-your-own-writes: route the user's own reads to the leader for a short window after a write, or read only from a replica caught up to the write's version"
+      ]
     }
   ]
 }
