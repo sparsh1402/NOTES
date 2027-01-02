@@ -166,6 +166,9 @@ const notesData = {
                 { id: 'hld-m03-4', title: 'M03.4 · CAP Theorem', file: 'notes/hld/M03_4_CAP_Theorem.md', date: '2027-01-02' },
                 { id: 'hld-m03-5', title: 'M03.5 · Numbers to Know', file: 'notes/hld/M03_5_Numbers_to_Know.md', date: '2027-01-02' }
             ],
+            'module-4-scaling-reads': [
+                { id: 'hld-m04-1', title: 'M04.1 · Scaling Reads (Pattern)', file: 'notes/hld/M04_1_Scaling_Reads.md', date: '2027-01-02' }
+            ],
             'case-studies': [
                 { id: 'hld-01', title: 'Price-Drop Alerts for Watched Products', file: 'notes/hld/01_Price_Drop_Alerts.md', date: '2026-10-24' }
             ],

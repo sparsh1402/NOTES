@@ -53,7 +53,7 @@ Estimation happens inside any step, only when a number decides something.
 | 1 | 1 | Orientation | Introduction, Delivery Framework | Parking-lot booking (practice) | [M01](#hld-m01) | ✅ 11 Dec | 5.0 |
 | 2 | 1 | Foundations | Networking Essentials ✅, API Design ✅, Data Modeling ✅, Database Indexing ✅ | New practice problem | [M02.1](#hld-m02-1) · [M02.2](#hld-m02-2) · [M02.3](#hld-m02-3) · [M02.4](#hld-m02-4) | 🔄 Lessons done, practice round next | |
 | 3 | 2 | Thinking in Scale | Caching ✅, Sharding ✅, Consistent Hashing ✅, CAP Theorem ✅, Numbers to Know ✅ | New practice problem | [M03.1](#hld-m03-1) · [M03.2](#hld-m03-2) · [M03.3](#hld-m03-3) · [M03.4](#hld-m03-4) · [M03.5](#hld-m03-5) | 🔄 Lessons done, practice round next | |
-| 4 | 3 | Scaling Reads | Read patterns, PostgreSQL, Redis | Mock: Bitly · Mock: News Aggregator | — | ⬜ | |
+| 4 | 3 | Scaling Reads | Scaling Reads pattern ✅, PostgreSQL, Redis | Mock: Bitly · Mock: News Aggregator | [M04.1](#hld-m04-1) | 🔄 1 of 3 lessons | |
 | 5 | 3-4 | Scaling Writes | Write patterns, Kafka, Cassandra | Mock: Ad Click Aggregator | — | ⬜ | |
 | 6 | 4 | Real-time Updates | Real-time patterns | Mock: FB Live Comments · Mock: WhatsApp | — | ⬜ | |
 | 7 | 5 | Contention | Dealing with contention | Mock: Ticketmaster · Mock: Online Auction | — | ⬜ | |
