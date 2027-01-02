@@ -163,13 +163,13 @@ const notesData = {
                 { id: 'hld-m03-1', title: 'M03.1 · Caching', file: 'notes/hld/M03_1_Caching.md', date: '2027-01-02' },
                 { id: 'hld-m03-2', title: 'M03.2 · Sharding', file: 'notes/hld/M03_2_Sharding.md', date: '2027-01-02' },
                 { id: 'hld-m03-3', title: 'M03.3 · Consistent Hashing', file: 'notes/hld/M03_3_Consistent_Hashing.md', date: '2027-01-02' },
-                { id: 'hld-m03-4', title: 'M03.4 · CAP Theorem', file: 'notes/hld/M03_4_CAP_Theorem.md', date: '2027-01-02' }
+                { id: 'hld-m03-4', title: 'M03.4 · CAP Theorem', file: 'notes/hld/M03_4_CAP_Theorem.md', date: '2027-01-02' },
+                { id: 'hld-m03-5', title: 'M03.5 · Numbers to Know', file: 'notes/hld/M03_5_Numbers_to_Know.md', date: '2027-01-02' }
             ],
             'case-studies': [
                 { id: 'hld-01', title: 'Price-Drop Alerts for Watched Products', file: 'notes/hld/01_Price_Drop_Alerts.md', date: '2026-10-24' }
             ],
             'draft-notes': [
-                { id: 'hld-f02', title: 'F02 · Back-of-Envelope Estimation', file: 'notes/hld/F02_Back_of_Envelope_Estimation.md', date: '2026-12-11' },
                 { id: 'hld-f07', title: 'F07 · Queues, Kafka, Idempotency and Outbox', file: 'notes/hld/F07_Queues_Kafka_Idempotency_Outbox.md', date: '2026-12-11' },
                 { id: 'hld-f08', title: 'F08 · Load Balancing, API Gateway and Rate Limiting', file: 'notes/hld/F08_Load_Balancing_API_Gateway_Rate_Limiting.md', date: '2026-12-11' }
             ]
