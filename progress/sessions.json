@@ -433,6 +433,23 @@
         "Trending: no time window or decay, and the single sorted set becomes a hot key (in-process cache or copies); did not mention the simpler minute-by-minute aggregation job",
         "Saga: missed idempotent steps keyed by transfer ID, persisted saga state to survive crashes, and a pending/held state for in-flight money"
       ]
+    },
+    {
+      "date": "2027-01-02",
+      "area": "hld",
+      "score": 6.5,
+      "title": "Quick quiz: Consistent Hashing (modulo vs ring, virtual nodes, hot key)",
+      "source": "HLD Interview Agent",
+      "strengths": [
+        "Explained why hash mod N forces mass data movement and how the ring moves only the neighbouring arc, with a correct worked mapping",
+        "Knew that virtual nodes spread a removed node's load evenly",
+        "Hot key: explained that more nodes don't help because one key is one ring point, and gave key salting plus a short-TTL in-process cache"
+      ],
+      "gaps": [
+        "Called it a 'virtual ring' (it is the hash ring; virtual nodes are different) and said 2^31 instead of 2^32 - 1",
+        "Virtual nodes: did not explain the mechanism (each server hashed to many points) or the other benefits (even start, new node takes from all, weighting)",
+        "Key salting: did not mention that writes/invalidation must touch every salted copy; missed read replicas as an option"
+      ]
     }
   ]
 }
