@@ -160,7 +160,8 @@ const notesData = {
                 { id: 'hld-m02-4', title: 'M02.4 · Database Indexing', file: 'notes/hld/M02_4_Database_Indexing.md', date: '2026-12-30' }
             ],
             'module-3-thinking-in-scale': [
-                { id: 'hld-m03-1', title: 'M03.1 · Caching', file: 'notes/hld/M03_1_Caching.md', date: '2027-01-02' }
+                { id: 'hld-m03-1', title: 'M03.1 · Caching', file: 'notes/hld/M03_1_Caching.md', date: '2027-01-02' },
+                { id: 'hld-m03-2', title: 'M03.2 · Sharding', file: 'notes/hld/M03_2_Sharding.md', date: '2027-01-02' }
             ],
             'case-studies': [
                 { id: 'hld-01', title: 'Price-Drop Alerts for Watched Products', file: 'notes/hld/01_Price_Drop_Alerts.md', date: '2026-10-24' }
