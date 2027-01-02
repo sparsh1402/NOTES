@@ -416,6 +416,23 @@
         "Gave distributed locking as the stampede fix: name the idea (request coalescing / single flight) first, lock as the implementation, plus early refresh of hot keys",
         "Did not mention Redis replicas with automatic failover to prevent a full cache outage"
       ]
+    },
+    {
+      "date": "2027-01-02",
+      "area": "hld",
+      "score": 6.5,
+      "title": "Quick quiz: Sharding (created_at shard key, global trending across shards, cross-shard transfer)",
+      "source": "HLD Interview Agent",
+      "strengths": [
+        "Saw that created_at concentrates load on one shard",
+        "Avoided scatter-gather by precomputing trending into a Redis sorted set fed by Kafka and a stream processor",
+        "Chose a saga with a compensating refund for the cross-shard transfer"
+      ],
+      "gaps": [
+        "Blamed sale spikes for the created_at hot spot: the real cause is a monotonically increasing key that always sends new writes (and most reads) to the newest shard",
+        "Trending: no time window or decay, and the single sorted set becomes a hot key (in-process cache or copies); did not mention the simpler minute-by-minute aggregation job",
+        "Saga: missed idempotent steps keyed by transfer ID, persisted saga state to survive crashes, and a pending/held state for in-flight money"
+      ]
     }
   ]
 }
